@@ -6,15 +6,13 @@
   "main": "src/index.ts",
   "scripts": {
     "dev": "bun run src/index.ts",
-    "lint": "oxlint .",
-    "lint:fix": "oxlint --fix . && oxfmt --write .",
-    "format": "oxfmt --write .",
-    "vet": "bun check && bunx oxlint . && bunx oxfmt --check ."
+    "lint": "bun lint --no-script .",
+    "lint:fix": "bun lint --no-script --fix . && bun fmt --no-script .",
+    "format": "bun fmt --no-script .",
+    "vet": "bun check && bun lint --no-script . && bun fmt --no-script --check ."
   },
   "devDependencies": {
-    "@types/bun": "catalog:",
-    "oxfmt": "catalog:",
-    "oxlint": "catalog:"
+    "@types/bun": "catalog:"
   },
   "peerDependencies": {
     "@typescript/native-preview": "catalog:"

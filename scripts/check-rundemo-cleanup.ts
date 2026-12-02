@@ -52,8 +52,8 @@ let stopActiveDemo: (() => Promise<void>) | null = null
 let shuttingDown = false
 
 installSignalHandlers()
-const failures = await main()
-process.exit(failures.length === 0 ? 0 : 1)
+const reported = await main()
+process.exit(reported.length === 0 ? 0 : 1)
 
 async function main(): Promise<string[]> {
   const busy = await busyPorts()

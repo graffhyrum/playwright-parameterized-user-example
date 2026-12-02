@@ -23,7 +23,7 @@ Each package has its own `AGENTS.md`. Read the one for the package you change be
 ## Commands
 
 - Install: `bun install` from the root.
-- Verify a change: `bun vet`. It runs typecheck, format, and lint in every workspace. Run it before you report a change done.
+- Verify a change: `bun run vet`. It runs format, audit, typecheck, lint, and the e2e suite. Run it before you report a change done.
 - Full e2e matrix: `bun run test:e2e`. It starts all three demo-app environments, runs the suite, then stops them. Source: `scripts/test-e2e.ts`.
 - E2e suite from the root: `bun run test`. Single project: `bun run test -- --project="chromium-free production"`. The demo apps must run first, unless you use `bun run test:e2e`.
 - Run the dashboard's own specs from `dashboard/` (see its doc).

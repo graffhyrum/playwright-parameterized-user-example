@@ -1,7 +1,7 @@
 # Playwright Parameterized Testing Framework
 
 [![CI](https://github.com/graffhyrum/playwright-parameterized-user-example/actions/workflows/ci.yml/badge.svg)](https://github.com/graffhyrum/playwright-parameterized-user-example/actions/workflows/ci.yml)
-[![Playwright](https://img.shields.io/badge/Playwright-1.50+-2eadff?logo=playwright)](https://playwright.dev)
+[![Playwright](https://img.shields.io/badge/Playwright-1.65+-2eadff?logo=playwright)](https://playwright.dev)
 
 Portfolio project showcasing advanced Playwright patterns: dynamic test matrix generation, custom fixtures, and environment-aware Page Object Models.
 
@@ -29,8 +29,14 @@ See [dashboard/README.md](dashboard/README.md) for dashboard details.
 
 ```bash
 bun install
-bun run test    # starts demo server + runs full test suite
+bun run vet
 ```
+
+`bun run vet` is the gate: format, `bun audit`, typecheck, lint, then the e2e suite. The e2e step is `runDemo`: it starts the three demo apps, runs Playwright, and stops them. Use [Bun](https://bun.sh) canary (`.bun-version`).
+
+`bun run test` runs the Playwright matrix and needs the demo apps already listening. `bun run test:e2e` starts them, runs the matrix, and stops them.
+
+`pre-commit` checks format and lint on the staged files. `pre-push` runs `bun run vet` when the push updates `main`. GitHub Actions runs that same gate on a push to `main` and on `workflow_dispatch`.
 
 ## What It Demonstrates
 
@@ -43,7 +49,7 @@ Programmatically generates test projects from combinations of browsers, user tie
 bunx playwright test --project="chromium-free production"
 ```
 
-[Full implementation →](src/getProjects.ts)
+[Full implementation →](e2e/src/getProjects.ts)
 
 ### 2. Custom Fixtures with User Provisioning
 
@@ -61,9 +67,7 @@ export const test = base.extend<Fixtures>({
 
 ### 3. Environment-Aware Page Objects
 
-POMs use revealing module pattern and adapt to environment configuration:
-
-```
+POMs use revealing module pattern and adapt to environment configuration.
 
 ## Architecture
 
