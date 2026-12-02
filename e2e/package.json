@@ -5,9 +5,7 @@
   "devDependencies": {
     "@playwright/test": "catalog:",
     "@types/bun": "catalog:",
-    "@types/node": "catalog:",
-    "oxfmt": "catalog:",
-    "oxlint": "catalog:"
+    "@types/node": "catalog:"
   },
   "dependencies": {
     "@monorepo/utils": "workspace:*"
@@ -22,9 +20,9 @@
     "test:ui": "bunx playwright test --ui",
     "test:debug": "bunx playwright test --debug",
     "test:report": "bunx playwright show-report",
-    "lint": "oxlint .",
-    "lint:fix": "oxlint --fix . && oxfmt --write .",
-    "format": "oxfmt --write .",
-    "vet": "bun typecheck && bun format && bun lint"
+    "lint": "bun lint --no-script .",
+    "lint:fix": "bun lint --no-script --fix . && bun fmt --no-script .",
+    "format": "bun fmt --no-script .",
+    "vet": "bun check && bun lint --no-script . && bun fmt --no-script --check ."
   }
 }

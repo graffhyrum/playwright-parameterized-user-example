@@ -33,9 +33,9 @@ bunx playwright show-report
 From the root directory:
 
 ```bash
-bun test
-bun test:ui
-bun test:report
+bun run test
+bun run test:ui
+bun run test:report
 ```
 
 ## Architecture
